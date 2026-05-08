@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCar Mecânica e Peças</title>
+  <meta name="description" content="MCar Mecânica e Peças — Oficina mecânica completa com serviços de alta qualidade, transparência e confiança. Manutenção preventiva, freios, suspensão, motor e diagnóstico eletrônico.">
+  <meta property="og:title" content="MCar Mecânica e Peças">
+  <meta property="og:description" content="Oficina mecânica completa com serviços de alta qualidade, transparência e confiança.">
+  <meta property="og:image" content="./1777923622041_logotipo_2.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mcarmecanicarpeças.com.br/">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/png" href="./1777923622041_logotipo_2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0a0a0a;
+      --dark: #121212;
+      --dark2: #1c1c1c;
+      --gray: #2a2a2a;
+      --muted: #555;
+      --white: #ffffff;
+      --offwhite: #f5f5f5;
+      --orange: #ff6200;
+      --orange-dk: #cc4f00;
+      --orange-lt: #ff8533;
+      --fd: 'Exo 2', sans-serif;
+      --fb: 'Nunito Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--fb); background: var(--white); color: var(--black); overflow-x: hidden; }
+
+    /* ── HEADER ── */
+    #hdr {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,10,.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,98,0,.18);
+      transition: border-color .3s;
+    }
+    .hdr-in {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; height: 70px;
+    }
+    .logo img { height: 42px; width: auto; display: block; }
+    .nav-ul { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-ul a {
+      text-decoration: none; color: rgba(255,255,255,.72);
+      font-family: var(--fd); font-size: 13px; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 8px 13px; border-radius: 4px; position: relative; transition: color .2s;
+    }
+    .nav-ul a::after {
+      content: ''; position: absolute; bottom: 3px; left: 13px; right: 13px;
+      height: 2px; background: var(--orange);
+      transform: scaleX(0); transform-origin: left; transition: transform .2s;
+    }
+    .nav-ul a:hover { color: var(--white); }
+    .nav-ul a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      background: var(--orange) !important; color: var(--white) !important;
+      padding: 8px 18px !important; border-radius: 4px !important;
+    }
+    .nav-cta:hover { background: var(--orange-dk) !important; }
+    .nav-cta::after { display: none !important; }
+    .ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; outline: none; }
+    .ham span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all .3s; }
+    .mob-nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: rgba(10,10,10,.98); padding: 20px 24px;
+      border-bottom: 2px solid var(--orange);
+    }
+    .mob-nav.open { display: block; }
+    .mob-nav a {
+      display: block; text-decoration: none; color: rgba(255,255,255,.75);
+      font-family: var(--fd); font-size: 14px; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07); transition: color .2s;
+    }
+    .mob-nav a:last-child { border-bottom: none; }
+    .mob-nav a:hover { color: var(--orange); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: url('./novas-imagens/2443857609361213.jpeg') center center / cover no-repeat;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden; padding-top: 70px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(10,10,10,.92) 45%, rgba(10,10,10,.55) 100%),
+        radial-gradient(ellipse 55% 70% at 75% 55%, rgba(255,98,0,.08) 0%, transparent 65%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,98,0,.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,98,0,.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .hero-cut {
+      position: absolute; bottom: -1px; left: 0; right: 0; height: 100px;
+      background: var(--white); clip-path: polygon(0 100%, 100% 100%, 100% 0);
+    }
+    .hero-in {
+      max-width: 1200px; margin: 0 auto; padding: 80px 24px 110px;
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,98,0,.1); border: 1px solid rgba(255,98,0,.28);
+      color: var(--orange); font-family: var(--fd); font-size: 11px;
+      font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+      padding: 6px 13px; border-radius: 2px; margin-bottom: 22px;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px; background: var(--orange);
+      border-radius: 50%; animation: dot 2s infinite;
+    }
+    @keyframes dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
+    #hero h1 {
+      font-family: var(--fd); font-size: clamp(38px,5.5vw,66px);
+      font-weight: 900; color: var(--white); line-height: 1.04;
+      letter-spacing: -.02em; margin-bottom: 6px;
+    }
+    #hero h1 em { color: var(--orange); font-style: normal; }
+    #hero h2 {
+      font-family: var(--fd); font-size: clamp(17px,2.2vw,24px);
+      font-weight: 600; color: rgba(255,255,255,.55); line-height: 1.35;
+      margin-bottom: 26px; letter-spacing: -.01em;
+    }
+    .hero-p { font-size: 16px; color: rgba(255,255,255,.5); line-height: 1.75; margin-bottom: 38px; max-width: 460px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--orange); color: var(--white); text-decoration: none;
+      font-family: var(--fd); font-size: 14px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: 13px 26px; border-radius: 4px; transition: all .2s;
+    }
+    .btn-primary:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255,98,0,.35); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(255,255,255,.06); color: rgba(255,255,255,.82); text-decoration: none;
+      font-family: var(--fd); font-size: 14px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: 13px 26px; border-radius: 4px;
+      border: 1.5px solid rgba(255,255,255,.18); transition: all .2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.38); color: var(--white); }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1px; background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.05); border-radius: 8px; overflow: hidden;
+    }
+    .stat { background: rgba(255,255,255,.03); padding: 26px 16px; text-align: center; }
+    .stat-n { font-family: var(--fd); font-size: 34px; font-weight: 900; color: var(--orange); line-height: 1; margin-bottom: 7px; }
+    .stat-l { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ── SHARED ── */
+    .stag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--fd); font-size: 11px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px;
+    }
+    .stag::before { content: ''; display: block; width: 22px; height: 2px; background: var(--orange); }
+    .stitle { font-family: var(--fd); font-size: clamp(28px,3.8vw,44px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+
+    /* ── SOBRE ── */
+    #sobre { padding: 100px 24px; background: var(--white); }
+    .sobre-in {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .sobre-txt .stitle { margin-bottom: 22px; }
+    .sobre-txt p { font-size: 15.5px; color: #444; line-height: 1.8; margin-bottom: 15px; }
+    .sobre-hl { margin-top: 28px; padding: 22px 24px; background: var(--offwhite); border-left: 4px solid var(--orange); border-radius: 0 8px 8px 0; }
+    .sobre-hl p { font-size: 14.5px; color: #555; font-style: italic; margin: 0; }
+    .sobre-logo-wrap {
+      width: 100%; border-radius: 12px; background: var(--dark);
+      height: 220px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,98,0,.15);
+    }
+    .sobre-logo-wrap img { max-height: 110px; width: auto; }
+
+    /* ── GALERIA ── */
+    #galeria { padding: 100px 24px; background: var(--dark); }
+    .gal-in { max-width: 1200px; margin: 0 auto; }
+    .gal-hd { margin-bottom: 48px; }
+    .gal-hd .stitle { color: var(--white); margin-bottom: 0; }
+    .gal-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr 2fr;
+      grid-template-rows: 260px 260px;
+      gap: 14px;
+      grid-template-areas: "a b c" "a d d";
+    }
+    .gal-item:nth-child(1) { grid-area: a; }
+    .gal-item:nth-child(2) { grid-area: b; }
+    .gal-item:nth-child(3) { grid-area: c; }
+    .gal-item:nth-child(4) { grid-area: d; }
+    .gal-item {
+      border-radius: 10px; overflow: hidden; position: relative; cursor: zoom-in;
+    }
+    .gal-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .5s ease;
+    }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,.45) 0%, transparent 50%);
+      transition: opacity .3s;
+    }
+    .gal-item:hover::after { opacity: 0; }
+    @media(max-width:768px){
+      .gal-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 180px;
+        grid-template-areas: "a b" "c d";
+      }
+    }
+    @media(max-width:480px){
+      .gal-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: "a" "b" "c" "d";
+      }
+      .gal-item { height: 220px; }
+    }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.92); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    .lb-img-wrap {
+      position: relative; max-width: 90vw; max-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #lbImg {
+      max-width: 90vw; max-height: 88vh;
+      object-fit: contain; border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      user-select: none; display: block;
+    }
+    .lb-btn {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.22);
+      color: var(--white); font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s; z-index: 2001;
+    }
+    .lb-btn:hover { background: var(--orange); border-color: var(--orange); }
+    #lbPrev { left: 20px; }
+    #lbNext { right: 20px; }
+    .lb-close {
+      position: fixed; top: 18px; right: 20px; z-index: 2001;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.22);
+      color: var(--white); font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all .2s;
+    }
+    .lb-close:hover { background: var(--orange); border-color: var(--orange); }
+    .lb-counter {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      font-family: var(--fd); font-size: 13px; font-weight: 700;
+      color: rgba(255,255,255,.55); letter-spacing: .1em; z-index: 2001;
+    }
+    @media(max-width:600px){
+      .lb-btn { width: 42px; height: 42px; font-size: 15px; }
+      #lbPrev { left: 8px; }
+      #lbNext { right: 8px; }
+    }
+    .mvv { display: flex; flex-direction: column; gap: 18px; }
+    .mvv-c {
+      background: var(--offwhite); border-radius: 8px; padding: 22px;
+      border: 1px solid #e8e8e8; transition: all .3s;
+    }
+    .mvv-c:hover { border-color: var(--orange); box-shadow: 0 4px 18px rgba(255,98,0,.08); transform: translateX(4px); }
+    .mvv-h { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .mvv-ico {
+      width: 38px; height: 38px; background: rgba(255,98,0,.1); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--orange); font-size: 15px; flex-shrink: 0;
+    }
+    .mvv-c h3 { font-family: var(--fd); font-size: 14px; font-weight: 700; color: var(--black); text-transform: uppercase; letter-spacing: .06em; }
+    .mvv-c p { font-size: 13.5px; color: #666; line-height: 1.7; }
+
+    /* ── VALORES ── */
+    #valores {
+      padding: 100px 24px; position: relative; overflow: hidden;
+      background: url('./novas-imagens/4453350158273621.jpeg') center 40% / cover no-repeat;
+    }
+    #valores::after {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: rgba(10,10,10,.86);
+    }
+    #valores .val-in { position: relative; z-index: 1; }
+    #valores::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--orange), transparent); z-index: 2; }
+    .val-in { max-width: 1200px; margin: 0 auto; }
+    .val-hd { text-align: center; margin-bottom: 56px; }
+    .val-hd .stitle { color: var(--white); }
+    .val-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .val-c {
+      background: #1c1c1c; border: 1px solid #2a2a2a;
+      border-radius: 8px; padding: 26px 22px; transition: all .3s;
+    }
+    .val-c:hover { background: #221408; border-color: rgba(255,98,0,.4); transform: translateY(-4px); }
+    .val-n { font-family: var(--fd); font-size: 38px; font-weight: 900; color: rgba(255,98,0,.13); line-height: 1; margin-bottom: 10px; }
+    .val-c h3 { font-family: var(--fd); font-size: 16px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
+    .val-c p { font-size: 15px; color: rgba(255,255,255,.52); line-height: 1.7; }
+
+    /* ── SERVIÇOS ── */
+    #servicos { padding: 100px 24px; background: var(--offwhite); }
+    .svc-in { max-width: 1200px; margin: 0 auto; }
+    .svc-hd { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; gap: 24px; }
+    .svc-hd p { max-width: 400px; font-size: 14.5px; color: #666; line-height: 1.7; }
+    .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .svc-c {
+      background: var(--white); border-radius: 8px; padding: 30px 26px;
+      border: 1px solid #e8e8e8; transition: all .3s; position: relative; overflow: hidden;
+      cursor: pointer;
+    }
+    .svc-c::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+    }
+    .svc-c:hover::before { transform: scaleX(1); }
+    .svc-c:hover { border-color: rgba(255,98,0,.18); box-shadow: 0 8px 30px rgba(0,0,0,.07); transform: translateY(-4px); }
+    .svc-img {
+      width: calc(100% + 52px); margin: -30px -26px 22px;
+      height: 230px; object-fit: cover; display: block;
+      border-radius: 8px 8px 0 0; transition: transform .4s ease;
+    }
+    .svc-c:hover .svc-img { transform: scale(1.04); }
+    .svc-ico {
+      width: 50px; height: 50px; background: rgba(255,98,0,.1); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--orange); font-size: 20px; margin-bottom: 18px; transition: all .3s;
+    }
+    .svc-c:hover .svc-ico { background: var(--orange); color: var(--white); }
+    .svc-c h3 { font-family: var(--fd); font-size: 18px; font-weight: 700; color: var(--black); margin-bottom: 10px; }
+    .svc-c p { font-size: 15.5px; color: #777; line-height: 1.7; }
+    .svc-ul { list-style: none; margin-top: 12px; }
+    .svc-ul li { font-size: 14.5px; color: #666; padding: 3.5px 0 3.5px 15px; position: relative; }
+    .svc-ul li::before { content: '›'; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+
+    /* ── MODAL SERVIÇOS ── */
+    #svcModal {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.88); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    #svcModal.open { display: flex; }
+    .svc-modal-card {
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto;
+      position: relative; box-shadow: 0 30px 80px rgba(0,0,0,.5);
+      animation: modalIn .25s ease;
+    }
+    @keyframes modalIn { from { opacity:0; transform:scale(.95) translateY(12px); } to { opacity:1; transform:none; } }
+    .svc-modal-img { width: 100%; height: 320px; object-fit: cover; display: block; }
+    .svc-modal-body { padding: 28px 30px 32px; }
+    .svc-modal-ico {
+      width: 46px; height: 46px; background: rgba(255,98,0,.1); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--orange); font-size: 18px; margin-bottom: 14px;
+    }
+    .svc-modal-body h3 { font-family: var(--fd); font-size: 22px; font-weight: 800; color: var(--black); margin-bottom: 10px; }
+    .svc-modal-body p { font-size: 15px; color: #666; line-height: 1.75; }
+    .svc-modal-ul { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .svc-modal-ul li { font-size: 14.5px; color: #555; padding: 6px 10px 6px 14px; position: relative; background: #f7f7f7; border-radius: 4px; }
+    .svc-modal-ul li::before { content: '›'; position: absolute; left: 5px; color: var(--orange); font-weight: 700; }
+    .svc-modal-close {
+      position: absolute; top: 12px; right: 12px; z-index: 10;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,.35); border: none; color: #fff;
+      font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .svc-modal-close:hover { background: var(--orange); }
+    .svc-modal-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 30px; border-top: 1px solid #eee; background: #fafafa;
+    }
+    .svc-modal-arr {
+      display: flex; align-items: center; gap: 8px;
+      background: none; border: 1.5px solid #ddd; border-radius: 6px;
+      padding: 8px 16px; font-family: var(--fd); font-size: 12px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase; color: #555; cursor: pointer;
+      transition: all .2s;
+    }
+    .svc-modal-arr:hover { border-color: var(--orange); color: var(--orange); }
+    .svc-modal-arr:disabled { opacity: .3; cursor: not-allowed; }
+    .svc-modal-counter { font-family: var(--fd); font-size: 12px; font-weight: 700; color: #aaa; letter-spacing: .1em; }
+
+    /* ── PEÇAS ── */
+    #pecas {
+      padding: 100px 24px; position: relative; overflow: hidden;
+      background: url('./novas-imagens/1668500144156410.jpeg') center center / cover no-repeat;
+    }
+    #pecas::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: rgba(5,5,5,.88);
+    }
+    .pc-in { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .pc-hd { margin-bottom: 52px; }
+    .pc-hd .stitle { color: var(--white); margin-bottom: 14px; }
+    .pc-hd p { color: rgba(255,255,255,.47); font-size: 17px; max-width: 480px; line-height: 1.7; }
+    .pc-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 36px; }
+    .pc-c {
+      background: #1c1c1c; border: 1px solid #2a2a2a;
+      border-radius: 8px; padding: 22px 18px; text-align: center; transition: all .3s;
+    }
+    .pc-c:hover { background: #221408; border-color: rgba(255,98,0,.4); transform: translateY(-4px); }
+    .pc-ico { font-size: 32px; color: var(--orange); margin-bottom: 14px; }
+    .pc-c h3 { font-family: var(--fd); font-size: 16px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+    .pc-c p { font-size: 14.5px; color: rgba(255,255,255,.72); line-height: 1.65; }
+    .pc-diff {
+      background: rgba(255,98,0,.07); border: 1px solid rgba(255,98,0,.18);
+      border-radius: 8px; padding: 30px; display: flex; align-items: center; gap: 22px;
+    }
+    .pc-diff > i { font-size: 34px; color: var(--orange); flex-shrink: 0; }
+    .pc-diff h3 { font-family: var(--fd); font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 7px; }
+    .pc-diff p { font-size: 16px; color: rgba(255,255,255,.55); line-height: 1.7; }
+
+    /* ── HORÁRIO ── */
+    #horario { padding: 76px 24px; background: var(--orange); }
+    .hor-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 36px; flex-wrap: wrap; }
+    .hor-txt h2 { font-family: var(--fd); font-size: clamp(22px,3vw,36px); font-weight: 900; color: var(--white); margin-bottom: 6px; }
+    .hor-txt p { font-size: 15px; color: rgba(255,255,255,.78); }
+    .hor-sched { display: flex; gap: 28px; flex-wrap: wrap; }
+    .hor-item { text-align: center; }
+    .hor-day { font-family: var(--fd); font-size: 11px; font-weight: 700; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 5px; }
+    .hor-time { font-family: var(--fd); font-size: 17px; font-weight: 800; color: var(--white); line-height: 1.35; }
+    .btn-wh {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(255,255,255,.15); color: var(--white); text-decoration: none;
+      font-family: var(--fd); font-size: 13.5px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: 13px 24px; border-radius: 4px;
+      border: 2px solid rgba(255,255,255,.48); transition: all .2s;
+    }
+    .btn-wh:hover { background: rgba(255,255,255,.25); border-color: var(--white); color: var(--white); }
+
+    /* ── CONTATO ── */
+    #contato { padding: 100px 24px; background: var(--white); }
+    .ct-in { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .ct-info .stitle { margin-bottom: 30px; }
+    .ct-items { display: flex; flex-direction: column; gap: 22px; margin-bottom: 36px; }
+    .ct-item { display: flex; gap: 15px; align-items: flex-start; }
+    .ct-ico { width: 42px; height: 42px; background: rgba(255,98,0,.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--orange); font-size: 15px; flex-shrink: 0; }
+    .ct-item h4 { font-family: var(--fd); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 3px; }
+    .ct-item p, .ct-item a { font-size: 14.5px; color: var(--black); text-decoration: none; line-height: 1.5; }
+    .ct-item a:hover { color: var(--orange); }
+    .socials { display: flex; gap: 11px; }
+    .soc-l {
+      width: 42px; height: 42px; background: var(--offwhite); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--black); text-decoration: none; font-size: 17px;
+      transition: all .2s; border: 1px solid #e5e5e5;
+    }
+    .soc-l:hover { background: var(--orange); color: var(--white); border-color: var(--orange); transform: translateY(-2px); }
+    .map-wrap {
+      border-radius: 12px; overflow: hidden; border: 1px solid #e5e5e5;
+      min-height: 420px; background: #eee;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; min-height: 420px; border: none; display: block; }
+
+    /* ── FOOTER ── */
+    #ftr { background: var(--dark); padding: 56px 24px 28px; }
+    .ftr-in { max-width: 1200px; margin: 0 auto; }
+    .ftr-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px;
+      padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.07); margin-bottom: 28px;
+    }
+    .ftr-brand img { height: 38px; margin-bottom: 18px; }
+    .ftr-brand p { font-size: 13.5px; color: rgba(255,255,255,.42); line-height: 1.7; max-width: 270px; }
+    .ftr-col h4 { font-family: var(--fd); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.38); margin-bottom: 18px; }
+    .ftr-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .ftr-links a { text-decoration: none; font-size: 13.5px; color: rgba(255,255,255,.58); transition: color .2s; }
+    .ftr-links a:hover { color: var(--orange); }
+    .ftr-bot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ftr-bot p { font-size: 12.5px; color: rgba(255,255,255,.28); }
+
+    /* ── WA FLOAT ── */
+    .wa-btn {
+      position: fixed; bottom: 26px; right: 26px; z-index: 999;
+      width: 54px; height: 54px; background: #25d366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 24px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(37,211,102,.35); transition: all .2s;
+    }
+    .wa-btn:hover { background: #1db954; transform: scale(1.08); box-shadow: 0 6px 22px rgba(37,211,102,.45); }
+
+    /* ── ANIMATIONS ── */
+    .fu { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .fu.vis { opacity: 1; transform: translateY(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+    .d4{transition-delay:.4s} .d5{transition-delay:.5s} .d6{transition-delay:.6s}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      .val-grid{grid-template-columns:repeat(2,1fr)}
+      .pc-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:768px){
+      .nav-ul{display:none} .ham{display:flex}
+      .hero-in{grid-template-columns:1fr;gap:36px}
+      .sobre-in{grid-template-columns:1fr;gap:44px}
+      .val-grid{grid-template-columns:1fr 1fr}
+      .svc-grid{grid-template-columns:1fr}
+      .pc-grid{grid-template-columns:repeat(2,1fr)}
+      .ct-in{grid-template-columns:1fr;gap:44px}
+      .svc-hd{flex-direction:column;align-items:flex-start}
+      .ftr-top{grid-template-columns:1fr;gap:28px}
+      .hor-in{flex-direction:column;align-items:flex-start}
+      .pc-diff{flex-direction:column;text-align:center}
+    }
+    @media(max-width:480px){
+      .val-grid{grid-template-columns:1fr}
+      .hero-btns{flex-direction:column}
+      .hero-btns a{text-align:center;justify-content:center}
+    }
+    .map-wrap { position: relative; }
+    .map-link {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--white); color: var(--black); text-decoration: none;
+      font-family: var(--fd); font-size: 12px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 4px;
+      border: 1.5px solid #ddd; white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12); transition: all .2s;
+    }
+    .map-link i { color: var(--orange); }
+    .map-link:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+    .map-link:hover i { color: var(--white); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="hdr-in">
+    <a href="#hero" class="logo">
+      <img src="./1777923622041_logotipo_2-removebg-preview.png" alt="Logo MCar Mecânica e Peças">
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="nav-ul">
+        <li><a href="#hero">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#pecas">Peças</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="https://wa.me/5500000000000" class="nav-cta" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Fale conosco</a></li>
+      </ul>
+    </nav>
+    <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mob-nav" id="mob" aria-label="Menu mobile">
+    <a href="#hero" onclick="closeNav()">Início</a>
+    <a href="#sobre" onclick="closeNav()">Sobre</a>
+    <a href="#servicos" onclick="closeNav()">Serviços</a>
+    <a href="#galeria" onclick="closeNav()">Galeria</a>
+    <a href="#pecas" onclick="closeNav()">Peças</a>
+    <a href="#contato" onclick="closeNav()">Contato</a>
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" style="color:#25d366"><i class="fab fa-whatsapp"></i>&nbsp; Fale pelo WhatsApp</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero" aria-label="Início">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div>
+      <div class="hero-badge" aria-hidden="true">Oficina mecânica de confiança</div>
+      <h1>MCar<br><em>Mecânica</em><br>e Peças</h1>
+      <h2>Qualidade, transparência e experiência em cada serviço</h2>
+      <p class="hero-p">Com raízes em mais de 45 anos de tradição familiar e o olhar voltado para as tecnologias mais modernas, a MCar oferece serviços automotivos que unem confiança e excelência.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5500000000000" class="btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Agendar serviço</a>
+        <a href="#servicos" class="btn-ghost"><i class="fas fa-wrench"></i> Nossos serviços</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-stats" role="list">
+        <div class="stat" role="listitem">
+          <div class="stat-n">45+</div>
+          <div class="stat-l">Anos de tradição</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-n">2021</div>
+          <div class="stat-l">Fundação MCar</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-n">100%</div>
+          <div class="stat-l">Compromisso</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-cut" aria-hidden="true"></div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" aria-labelledby="sobre-titulo">
+  <div class="sobre-in">
+    <div class="sobre-txt fu">
+      <div class="stag">Nossa história</div>
+      <h2 class="stitle" id="sobre-titulo">Uma trajetória construída na confiança</h2>
+      <p>A MCar nasceu em 2021, mas sua origem vem de muito antes. Desde cedo, o proprietário já vivia o dia a dia da mecânica automotiva, trabalhando ao lado do pai em sua oficina — referência com 45 anos de história na cidade.</p>
+      <p>Com o passar dos anos, surgiu a necessidade de novos desafios. Foi então que decidiu dar um passo importante: criar o próprio negócio, unindo toda a experiência adquirida com uma visão moderna de mecânica automotiva.</p>
+      <p>Focada em tecnologia, eficiência e atendimento diferenciado, a MCar vem construindo sua história com base na confiança dos clientes, na qualidade dos serviços e na vontade constante de evoluir — sem nunca esquecer suas raízes.</p>
+      <div class="sobre-hl">
+        <p>"Cuidamos de cada veículo como se fosse o nosso, porque sabemos o quanto ele importa para você."</p>
+      </div>
+    </div>
+    <div class="fu d2">
+      <div class="sobre-logo-wrap">
+        <img src="./1777923622041_logotipo_2-removebg-preview.png" alt="MCar Tech Oficina Mecânica">
+      </div>
+      <div class="mvv">
+      <div class="mvv-c">
+        <div class="mvv-h">
+          <div class="mvv-ico"><i class="fas fa-bullseye"></i></div>
+          <h3>Missão</h3>
+        </div>
+        <p>Oferecer serviços automotivos de alta qualidade com transparência, agilidade e confiança, garantindo a segurança e a satisfação dos clientes.</p>
+      </div>
+      <div class="mvv-c">
+        <div class="mvv-h">
+          <div class="mvv-ico"><i class="fas fa-eye"></i></div>
+          <h3>Visão</h3>
+        </div>
+        <p>Ser referência em mecânica automotiva na região, reconhecida pela honestidade, competência técnica e atendimento diferenciado, crescendo de forma sólida.</p>
+      </div>
+      <div class="mvv-c">
+        <div class="mvv-h">
+          <div class="mvv-ico"><i class="fas fa-star"></i></div>
+          <h3>Valores</h3>
+        </div>
+        <p>Honestidade, compromisso, qualidade, tradição, evolução constante e respeito — com clientes, parceiros e o próprio trabalho.</p>
+      </div>
+      </div><!-- end mvv -->
+    </div><!-- end wrapper -->
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" aria-labelledby="svc-titulo">
+  <div class="svc-in">
+    <div class="svc-hd fu">
+      <div>
+        <div class="stag">O que fazemos</div>
+        <h2 class="stitle" id="svc-titulo">Serviços completos<br>para o seu veículo</h2>
+      </div>
+      <p>Atendemos veículos leves gasolina e diesel, com qualidade e segurança em cada serviço realizado.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-c fu d1">
+        <img class="svc-img" src="./novas-imagens/1054074783754086.jpeg" alt="Manutenção preventiva" loading="lazy">
+        <div class="svc-ico"><i class="fas fa-tools"></i></div>
+        <h3>Manutenção preventiva</h3>
+        <p>Revisão completa para manter seu veículo em perfeito estado e evitar problemas futuros.</p>
+        <ul class="svc-ul">
+          <li>Revisão geral do veículo</li>
+          <li>Troca de óleo e filtros</li>
+          <li>Verificação de fluidos e sistemas</li>
+          <li>Inspeção de freios e suspensão</li>
+        </ul>
+      </div>
+      <div class="svc-c fu d2">
+        <img class="svc-img" src="./novas-imagens/838266305442618.jpeg" alt="Sistema de freios" loading="lazy">
+        <div class="svc-ico"><i class="fas fa-circle-notch"></i></div>
+        <h3>Sistema de freios</h3>
+        <p>Segurança em primeiro lugar. Diagnóstico e manutenção completa do sistema de frenagem.</p>
+        <ul class="svc-ul">
+          <li>Troca de pastilhas e discos</li>
+          <li>Revisão completa do sistema</li>
+          <li>Sangria de freios</li>
+          <li>Diagnóstico de falhas</li>
+        </ul>
+      </div>
+      <div class="svc-c fu d3">
+        <img class="svc-img" src="./novas-imagens/1511331197218848.jpeg" alt="Sistema de embreagem" loading="lazy">
+        <div class="svc-ico"><i class="fas fa-car-side"></i></div>
+        <h3>Sistema de embreagem</h3>
+        <p>Reparo e substituição do sistema que desacopla o motor do câmbio, com atuador hidráulico ou eletrônico para mais conforto e precisão na troca de marchas.</p>
+        <ul class="svc-ul">
+          <li>Atuador de embreagem hidráulico e eletrônico</li>
+          <li>Substituição de disco, platô e rolamento</li>
+          <li>Revisão do sistema hidráulico</li>
+        </ul>
+      </div>
+      <div class="svc-c fu d1">
+        <img class="svc-img" src="./novas-imagens/1501454317992651.jpeg" alt="Motor" loading="lazy">
+        <div class="svc-ico"><i class="fas fa-cogs"></i></div>
+        <h3>Motor</h3>
+        <p>Manutenção preventiva e corretiva para garantir o máximo desempenho do motor.</p>
+        <ul class="svc-ul">
+          <li>Diagnóstico de funcionamento</li>
+          <li>Troca de correias e componentes</li>
+          <li>Reparos em vazamentos</li>
+        </ul>
+      </div>
+      <div class="svc-c fu d2">
+        <img class="svc-img" src="./novas-imagens/1426731952802530.jpeg" alt="Injeção eletrônica" loading="lazy">
+        <div class="svc-ico"><i class="fas fa-microchip"></i></div>
+        <h3>Injeção eletrônica</h3>
+        <p>Diagnóstico com scanner de última geração para identificar falhas eletrônicas com precisão.</p>
+        <ul class="svc-ul">
+          <li>Diagnóstico com scanner</li>
+          <li>Limpeza e testes de componentes</li>
+          <li>Identificação de falhas eletrônicas</li>
+        </ul>
+      </div>
+      <div class="svc-c fu d3">
+        <img class="svc-img" src="./novas-imagens/2171068953694170.jpeg" alt="Sistema elétrico e arrefecimento" loading="lazy">
+        <div class="svc-ico"><i class="fas fa-bolt"></i></div>
+        <h3>Sistema elétrico e arrefecimento</h3>
+        <p>Diagnóstico e reparo completo de toda a parte elétrica e do sistema de arrefecimento.</p>
+        <ul class="svc-ul">
+          <li>Teste e troca de bateria</li>
+          <li>Revisão de alternador e partida</li>
+          <li>Troca de líquido de arrefecimento</li>
+          <li>Verificação de vazamentos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" aria-labelledby="gal-titulo">
+  <div class="gal-in">
+    <div class="gal-hd fu">
+      <div class="stag">Nosso trabalho</div>
+      <h2 class="stitle" id="gal-titulo">A oficina em ação</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item fu d1">
+        <img src="./novas-imagens/3911069662376419.jpeg" alt="Amarok na entrada da MCar Tech" loading="lazy">
+      </div>
+      <div class="gal-item fu d2">
+        <img src="./novas-imagens/1543233254038363.jpeg" alt="Fachada da MCar Tech" loading="lazy">
+      </div>
+      <div class="gal-item fu d3">
+        <img src="./novas-imagens/917215384649083.jpeg" alt="Atendimento simultâneo na oficina" loading="lazy">
+      </div>
+      <div class="gal-item fu d2">
+        <img src="./novas-imagens/1724007815253733.jpeg" alt="Peças e revisão completa" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEÇAS -->
+<section id="pecas" aria-labelledby="pc-titulo">
+  <div class="pc-in">
+    <div class="pc-hd fu">
+      <div class="stag">Produtos</div>
+      <h2 class="stitle" id="pc-titulo">Peças e produtos<br>de qualidade</h2>
+      <p>Trabalhamos com peças selecionadas por qualidade, durabilidade e segurança — sempre priorizando o melhor para o seu veículo.</p>
+    </div>
+    <div class="pc-grid">
+      <div class="pc-c fu d1">
+        <div class="pc-ico"><i class="fas fa-circle-notch"></i></div>
+        <h3>Sistema de freios</h3>
+        <p>Pastilhas, discos, fluido e componentes hidráulicos</p>
+      </div>
+      <div class="pc-c fu d2">
+        <div class="pc-ico"><i class="fas fa-filter"></i></div>
+        <h3>Filtros automotivos</h3>
+        <p>Óleo, ar, combustível e cabine</p>
+      </div>
+      <div class="pc-c fu d3">
+        <div class="pc-ico"><i class="fas fa-cogs"></i></div>
+        <h3>Sistema de motor</h3>
+        <p>Velas, bobinas, sensores e correias</p>
+      </div>
+      <div class="pc-c fu d4">
+        <div class="pc-ico"><i class="fas fa-car"></i></div>
+        <h3>Sistema de embreagem</h3>
+        <p>Amortecedores, buchas, pivôs e terminais</p>
+      </div>
+      <div class="pc-c fu d1">
+        <div class="pc-ico"><i class="fas fa-bolt"></i></div>
+        <h3>Sistema elétrico</h3>
+        <p>Baterias, alternadores e motores de partida</p>
+      </div>
+      <div class="pc-c fu d2">
+        <div class="pc-ico"><i class="fas fa-tint"></i></div>
+        <h3>Óleos e lubrificantes</h3>
+        <p>Óleo de motor e câmbio de alta qualidade</p>
+      </div>
+      <div class="pc-c fu d3">
+        <div class="pc-ico"><i class="fas fa-thermometer-half"></i></div>
+        <h3>Arrefecimento</h3>
+        <p>Líquido de arrefecimento e aditivos</p>
+      </div>
+      <div class="pc-c fu d4">
+        <div class="pc-ico"><i class="fas fa-exchange-alt"></i></div>
+        <h3>Fluido de freio</h3>
+        <p>Fluido e aditivos para sistema de frenagem</p>
+      </div>
+    </div>
+    <div class="pc-diff fu">
+      <i class="fas fa-shield-alt"></i>
+      <div>
+        <h3>Nosso diferencial na escolha de peças</h3>
+        <p>A escolha das peças é feita com base na qualidade e confiabilidade, não apenas no custo. O objetivo é garantir segurança, evitar retrabalho e oferecer ao cliente um serviço duradouro e transparente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section id="valores" aria-labelledby="val-titulo">
+  <div class="val-in">
+    <div class="val-hd fu">
+      <div class="stag" style="justify-content:center">Nossos princípios</div>
+      <h2 class="stitle" id="val-titulo">O que nos guia todos os dias</h2>
+    </div>
+    <div class="val-grid">
+      <div class="val-c fu d1">
+        <div class="val-n">01</div>
+        <h3>Honestidade acima de tudo</h3>
+        <p>Indicamos somente o que realmente precisa ser feito, sem serviços desnecessários.</p>
+      </div>
+      <div class="val-c fu d2">
+        <div class="val-n">02</div>
+        <h3>Compromisso com o cliente</h3>
+        <p>Cumprimos prazos e entregamos o serviço bem feito, respeitando a confiança de cada cliente.</p>
+      </div>
+      <div class="val-c fu d3">
+        <div class="val-n">03</div>
+        <h3>Qualidade no serviço</h3>
+        <p>Buscamos sempre o melhor resultado técnico, com peças de qualidade e mão de obra especializada.</p>
+      </div>
+      <div class="val-c fu d1">
+        <div class="val-n">04</div>
+        <h3>Tradição e aprendizado</h3>
+        <p>Carregamos a experiência de 45 anos da oficina familiar, transformando-a em excelência.</p>
+      </div>
+      <div class="val-c fu d2">
+        <div class="val-n">05</div>
+        <h3>Evolução constante</h3>
+        <p>Acompanhamos as novas tecnologias automotivas para atender veículos cada vez mais modernos.</p>
+      </div>
+      <div class="val-c fu d3">
+        <div class="val-n">06</div>
+        <h3>Respeito</h3>
+        <p>Tratamos clientes, parceiros e o próprio trabalho com o respeito que cada um merece.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIO -->
+<section id="horario" aria-label="Horário de funcionamento">
+  <div class="hor-in">
+    <div class="hor-txt fu">
+      <h2>Horário de funcionamento</h2>
+      <p>Estamos prontos para atender você</p>
+    </div>
+    <div class="hor-sched fu d1">
+      <div class="hor-item">
+        <div class="hor-day">Segunda a sexta</div>
+        <div class="hor-time">08:00 às 11:45<br>13:30 às 18:00</div>
+      </div>
+      <div class="hor-item">
+        <div class="hor-day">Sábado e domingo</div>
+        <div class="hor-time" style="color:rgba(255,255,255,.5);font-size:15px">Fechado</div>
+      </div>
+    </div>
+    <div class="fu d2">
+      <a href="https://wa.me/5500000000000" class="btn-wh" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Agendar agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" aria-labelledby="ct-titulo">
+  <div class="ct-in">
+    <div class="ct-info fu">
+      <div class="stag">Fale conosco</div>
+      <h2 class="stitle" id="ct-titulo">Entre em<br>contato</h2>
+      <div class="ct-items">
+        <div class="ct-item">
+          <div class="ct-ico"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Endereço</h4>
+            <p>Rua José Cândido Teixeira Medeiros, nº 120</p>
+          </div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ico"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Horário</h4>
+            <p>Seg. a sex.: 08:00–11:45 e 13:30–18:00</p>
+          </div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ico"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>E-mail</h4>
+            <a href="mailto:mateus_dalcin@hotmail.com">mateus_dalcin@hotmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/1mcartech?igsh=d281MmFvcml6dmQ1&utm_source=qr" target="_blank" rel="noopener" class="soc-l" aria-label="Instagram da MCar Mecânica"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/1cG7WdVDtB/?mibextid=wwXIfr" target="_blank" rel="noopener" class="soc-l" aria-label="Facebook da MCar Mecânica"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="soc-l" aria-label="WhatsApp da MCar Mecânica"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="map-wrap fu d2">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2789.3688211693307!2d-53.80276362100605!3d-29.70316113879521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9503cb75150d8b27%3A0x2b1d3e9245becccc!2sMcar%20tech!5e0!3m2!1spt-BR!2sbr!4v1778092336448!5m2!1spt-BR!2sbr"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização MCar Mecânica e Peças — Rua José Cândido Teixeira Medeiros, 120">
+      </iframe>
+      <a href="https://share.google/vRZgn7XGjQAyfDGQk" target="_blank" rel="noopener" class="map-link" aria-label="Ver localização completa no Google Maps">
+        <i class="fas fa-map-marker-alt"></i> Ver localização no Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="ftr">
+  <div class="ftr-in">
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <img src="./1777923622041_logotipo_2-removebg-preview.png" alt="MCar Mecânica e Peças">
+        <p>Oficina mecânica completa com serviços de alta qualidade, transparência e mais de 45 anos de experiência no setor automotivo.</p>
+      </div>
+      <div class="ftr-col">
+        <h4>Navegação</h4>
+        <ul class="ftr-links">
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#pecas">Peças</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="ftr-col">
+        <h4>Redes sociais</h4>
+        <ul class="ftr-links">
+          <li><a href="https://www.instagram.com/1mcartech?igsh=d281MmFvcml6dmQ1&utm_source=qr" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/share/1cG7WdVDtB/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:mateus_dalcin@hotmail.com">E-mail</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-bot">
+      <p>© 2026 MCar Mecânica e Peças &nbsp;·&nbsp; CNPJ 37.199.757/0001-66</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MonteSite Footer -->
+<div id="montesite-footer-badge"></div>
+<script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+<!-- Modal Serviços -->
+<div id="svcModal" role="dialog" aria-modal="true" aria-label="Detalhe do serviço">
+  <div class="svc-modal-card">
+    <button class="svc-modal-close" id="svcModalClose" aria-label="Fechar"><i class="fas fa-times"></i></button>
+    <img class="svc-modal-img" id="svcModalImg" src="" alt="">
+    <div class="svc-modal-body">
+      <div class="svc-modal-ico" id="svcModalIco"></div>
+      <h3 id="svcModalTitle"></h3>
+      <p id="svcModalDesc"></p>
+      <ul class="svc-modal-ul" id="svcModalList"></ul>
+    </div>
+    <div class="svc-modal-nav">
+      <button class="svc-modal-arr" id="svcModalPrev"><i class="fas fa-arrow-left"></i> &nbsp;Anterior</button>
+      <span class="svc-modal-counter" id="svcModalCounter"></span>
+      <button class="svc-modal-arr" id="svcModalNext">Próximo&nbsp; <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem">
+  <button class="lb-close" id="lbClose" aria-label="Fechar"><i class="fas fa-times"></i></button>
+  <button class="lb-btn" id="lbPrev" aria-label="Imagem anterior"><i class="fas fa-arrow-left"></i></button>
+  <div class="lb-img-wrap">
+    <img id="lbImg" src="" alt="">
+  </div>
+  <button class="lb-btn" id="lbNext" aria-label="Próxima imagem"><i class="fas fa-arrow-right"></i></button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<!-- WhatsApp flutuante -->
+<a href="https://wa.me/5500000000000" class="wa-btn" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // Mobile nav
+  const ham = document.getElementById('ham');
+  const mob = document.getElementById('mob');
+  ham.addEventListener('click', () => {
+    const open = mob.classList.toggle('open');
+    ham.setAttribute('aria-expanded', open);
+  });
+  function closeNav() { mob.classList.remove('open'); ham.setAttribute('aria-expanded','false'); }
+  document.addEventListener('click', e => {
+    if (!ham.contains(e.target) && !mob.contains(e.target)) closeNav();
+  });
+  ham.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();ham.click();} });
+
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting) en.target.classList.add('vis'); });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+  // Lightbox da galeria
+  (function() {
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const lbClose = document.getElementById('lbClose');
+    const lbCounter = document.getElementById('lbCounter');
+
+    const items = Array.from(document.querySelectorAll('.gal-item img'));
+    let current = 0;
+
+    function open(i) {
+      current = i;
+      show();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    }
+
+    function close() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function show() {
+      lbImg.src = items[current].src;
+      lbImg.alt = items[current].alt;
+      lbCounter.textContent = (current + 1) + ' / ' + items.length;
+      lbPrev.disabled = current === 0;
+      lbNext.disabled = current === items.length - 1;
+    }
+
+    items.forEach((img, i) => {
+      img.parentElement.addEventListener('click', () => open(i));
+    });
+
+    lbPrev.addEventListener('click', () => { if (current > 0) { current--; show(); } });
+    lbNext.addEventListener('click', () => { if (current < items.length - 1) { current++; show(); } });
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') { if (current > 0) { current--; show(); } }
+      else if (e.key === 'ArrowRight') { if (current < items.length - 1) { current++; show(); } }
+      else if (e.key === 'Escape') close();
+    });
+  })();
+
+  // Modal de serviços
+  (function() {
+    const modal = document.getElementById('svcModal');
+    const modalClose = document.getElementById('svcModalClose');
+    const modalPrev = document.getElementById('svcModalPrev');
+    const modalNext = document.getElementById('svcModalNext');
+    const modalImg = document.getElementById('svcModalImg');
+    const modalIco = document.getElementById('svcModalIco');
+    const modalTitle = document.getElementById('svcModalTitle');
+    const modalDesc = document.getElementById('svcModalDesc');
+    const modalList = document.getElementById('svcModalList');
+    const modalCounter = document.getElementById('svcModalCounter');
+
+    const cards = Array.from(document.querySelectorAll('.svc-grid .svc-c'));
+    let current = 0;
+
+    function populate(i) {
+      const c = cards[i];
+      const img = c.querySelector('.svc-img');
+      const ico = c.querySelector('.svc-ico');
+      const h3  = c.querySelector('h3');
+      const p   = c.querySelector('p');
+      const lis = c.querySelectorAll('.svc-ul li');
+
+      modalImg.src = img ? img.src : '';
+      modalImg.alt = img ? img.alt : '';
+      modalImg.style.display = img ? 'block' : 'none';
+      modalIco.innerHTML = ico ? ico.innerHTML : '';
+      modalTitle.textContent = h3 ? h3.textContent : '';
+      modalDesc.textContent = p ? p.textContent : '';
+      modalList.innerHTML = '';
+      lis.forEach(li => {
+        const newLi = document.createElement('li');
+        newLi.textContent = li.textContent;
+        modalList.appendChild(newLi);
+      });
+      modalCounter.textContent = (i + 1) + ' / ' + cards.length;
+      modalPrev.disabled = i === 0;
+      modalNext.disabled = i === cards.length - 1;
+      // reset scroll
+      modal.querySelector('.svc-modal-card').scrollTop = 0;
+    }
+
+    function open(i) {
+      current = i;
+      populate(i);
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      modalClose.focus();
+    }
+
+    function close() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    cards.forEach((c, i) => c.addEventListener('click', () => open(i)));
+
+    modalPrev.addEventListener('click', () => { if (current > 0) { current--; populate(current); } });
+    modalNext.addEventListener('click', () => { if (current < cards.length - 1) { current++; populate(current); } });
+    modalClose.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') { if (current > 0) { current--; populate(current); } }
+      else if (e.key === 'ArrowRight') { if (current < cards.length - 1) { current++; populate(current); } }
+      else if (e.key === 'Escape') close();
+    });
+  })();
+
+  // Header border intensity on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('hdr').style.borderBottomColor =
+      window.scrollY > 50 ? 'rgba(255,98,0,.38)' : 'rgba(255,98,0,.18)';
+  });
+</script>
+</body>
+</html>

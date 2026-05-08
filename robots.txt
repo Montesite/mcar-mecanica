@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mcarmecanicarpeças.com.br/sitemap.xml
