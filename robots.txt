@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mcarmecanicarpeças.com.br/sitemap.xml
+Sitemap: https://mcarmecanica.com.br/sitemap.xml
